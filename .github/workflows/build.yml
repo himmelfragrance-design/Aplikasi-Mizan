@@ -7,15 +7,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o mizan_android_native.zip
+      - name: Ekstrak file ZIP apa pun yang ada di repo
+        run: |
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          echo "Mengekstrak: $ZIP_FILE"
+          unzip -o "$ZIP_FILE"
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle assembleDebug
+      - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: Mizan-APK
